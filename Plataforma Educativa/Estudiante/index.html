@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matrícula de Cursos - Estudiante</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="brand-header">
+            <svg class="owl-logo-header" width="48" height="48" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                    <style>
+                        .sb-body{fill:#f6c85f}
+                        .sb-face{fill:#fff}
+                        .sb-feature{fill:#8b5e3c}
+                        .sb-pupil{fill:#222}
+                        .sb-beak{fill:#e07b39}
+                    </style>
+                </defs>
+                <g class="owl">
+                    <ellipse class="sb-body" cx="32" cy="36" rx="16" ry="12" />
+                    <path class="sb-feature" d="M14 36c6 8 10 10 12 10s-6-10-12-10z" opacity="0.15" />
+                    <path class="sb-feature" d="M50 36c-6 8-10 10-12 10s6-10 12-10z" opacity="0.15" />
+                    <circle class="sb-face" cx="22" cy="26" r="6" />
+                    <circle class="sb-face" cx="42" cy="26" r="6" />
+                    <circle class="sb-pupil" cx="22" cy="26" r="2.5" />
+                    <circle class="sb-pupil" cx="42" cy="26" r="2.5" />
+                    <path class="sb-beak" d="M30 32c1 2 2 2 3 0l-1.5-2z" />
+                    <rect x="16" y="22" width="12" height="6" rx="3" fill="#f6c85f" opacity="0">
+                        <animate attributeName="opacity" values="0;1;0" dur="6s" keyTimes="0;0.02;1" repeatCount="indefinite" />
+                    </rect>
+                    <rect x="36" y="22" width="12" height="6" rx="3" fill="#f6c85f" opacity="0">
+                        <animate attributeName="opacity" values="0;1;0" dur="6s" keyTimes="0;0.02;1" repeatCount="indefinite" begin="1s" />
+                    </rect>
+                </g>
+            </svg>
+            <h1>AprendeBúho — Catálogo de Cursos</h1>
+        </div>
+        <div class="header-actions">
+            
+            <button id="logout-btn-estudiante" class="logout-btn">Cerrar sesión</button>
+            <div id="notificacion-area"></div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section id="filtros">
+            <label for="categoria">Categoría:</label>
+            <select id="categoria">
+                <option value="todos">Todos</option>
+                <option value="desarrollo">Desarrollo Web</option>
+                <option value="diseno">Diseño UX/UI</option>
+                <option value="datos">Ciencia de Datos</option>
+            </select>
+
+            <label for="nivel">Nivel:</label>
+            <select id="nivel">
+                <option value="todos">Todos</option>
+                <option value="basico">Básico</option>
+                <option value="intermedio">Intermedio</option>
+                <option value="avanzado">Avanzado</option>
+            </select>
+        </section>
+
+        <section id="catalogo-cursos" class="grid-cursos">
+            </section>
+
+        <hr>
+        
+        <section id="perfil-estudiante">
+            <h2>Perfil del Estudiante 🧑‍🎓</h2>
+            <div class="perfil-info">
+                <p><strong>Nombre:</strong> <span id="nombre-estudiante">Mira Solís</span></p>
+                <p><strong>ID de Estudiante:</strong> <span id="id-estudiante">E-004791</span></p>
+                <p><strong>Correo Electrónico:</strong> <span id="email-estudiante">mira.solis@uni.edu</span></p>
+                <p><strong>Nivel Académico:</strong> <span id="nivel-academico">Pregrado</span></p>
+                <p><strong>Fecha de Ingreso:</strong> <span id="fecha-ingreso">2023-08-15</span></p>
+            </div>
+            <button id="editar-perfil-btn">Editar Información (Simulado)</button>
+        </section>
+
+        <hr>
+
+        <section id="panel-aprendizaje">
+        <section id="panel-aprendizaje">
+            <h2>Mi Panel de Aprendizaje 🎓</h2>
+            <div id="cursos-matriculados" class="grid-cursos">
+                <p id="mensaje-vacio">Aún no te has matriculado en ningún curso.</p>
+            </div>
+                <hr />
+                <section id="mis-notas" class="card">
+                    <h3>📊 Mis Notas</h3>
+                    <div id="lista-notas">
+                        <p>Aquí aparecerán tus notas por curso.</p>
+                        <div style="margin-top:12px;">
+                            <button id="btn-mostrar-mis-notas" class="desmatricular-btn">Mostrar mis notas</button>
+                        </div>
+                    </div>
+                </section>
+        </section>
+    </main>
+
+    <!-- Modal para mostrar calificaciones al estudiante -->
+    <div id="student-modal" class="custom-modal hidden" aria-hidden="true">
+        <div class="modal-overlay" id="student-modal-overlay"></div>
+            <div class="modal-box" role="dialog" aria-modal="true">
+                <h3 id="student-modal-title"></h3>
+                <pre id="student-modal-message" style="white-space:pre-wrap;"></pre>
+            </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

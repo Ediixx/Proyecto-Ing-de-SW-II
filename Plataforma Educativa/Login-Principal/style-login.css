@@ -1,0 +1,46 @@
+:root{
+	--bg:#f5f6fa;
+	--card:#ffffff;
+	--primary:#007bff;
+	--accent:#00c2d6;
+	--text:#222831;
+	--muted:#556270;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--text)}
+.login-page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px}
+.login-card{width:420px;max-width:94%;background:var(--card);border-radius:14px;box-shadow:0 10px 30px rgba(2,6,23,0.12);overflow:hidden;border-left:6px solid var(--primary)}
+.login-header{background:linear-gradient(135deg,var(--primary),#0056d2);color:white;padding:22px}
+.brand{display:flex;align-items:center;gap:12px}
+.owl-logo{flex:0 0 48px;transform-origin:center;animation:bob 3s ease-in-out infinite}
+.login-header h1{margin:0;font-size:1.25rem}
+.login-header .subtitle{margin:6px 0 0;font-weight:500;opacity:.95}
+
+@keyframes bob{0%{transform:translateY(0)}50%{transform:translateY(-4px)}100%{transform:translateY(0)}}
+.login-form{padding:20px;display:flex;flex-direction:column;gap:12px}
+.login-form label{font-size:0.88rem;color:var(--muted)}
+.login-form input,.login-form select{padding:10px 12px;border:1px solid #e2e6ee;border-radius:8px;font-size:1rem}
+.login-form input:focus,.login-form select:focus{outline:none;box-shadow:0 6px 18px rgba(0,123,255,0.08);border-color:var(--primary)}
+#btn-login{margin-top:6px;background:linear-gradient(135deg,var(--accent),#00aabf);border:none;color:#042028;padding:12px;border-radius:10px;font-weight:700;cursor:pointer}
+#btn-login:hover{filter:brightness(.97);transform:translateY(-2px)}
+.feedback{min-height:22px;color:#b00020;font-size:0.92rem;margin-top:6px}
+.login-footer{padding:14px 20px;background:#fafbfd;border-top:1px solid #f1f3f6;font-size:0.85rem;color:var(--muted)}
+.login-footer code{background:#eef6fb;padding:2px 6px;border-radius:6px;font-weight:600}
+
+@media (max-width:480px){.login-card{width:100%;border-radius:10px}}
+
+/* Secondary button (used for 'Mostrar usuarios') */
+.secondary-btn{background:transparent;border:2px solid #e2e6ee;padding:8px 12px;border-radius:10px;cursor:pointer;font-weight:700;color:var(--text)}
+.secondary-btn:hover{background:#f3f7fb}
+
+/* Modal styles (simple) */
+#users-modal.hidden{display:none}
+#users-modal{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center}
+.modal-overlay{position:absolute;inset:0;background:rgba(0,0,0,0.45)}
+.modal-box.users-box{position:relative;width:min(520px,92%);background:#ffffff;border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,0.3);overflow:hidden}
+.modal-header{padding:14px 18px;border-bottom:1px solid #eef3fa;font-weight:700}
+.modal-body{padding:14px 18px;max-height:320px;overflow:auto;color:var(--text)}
+.modal-actions{padding:12px 18px;display:flex;justify-content:flex-end;border-top:1px solid #eef3fa}
+.modal-body ul{margin:0;padding-left:18px}
+.modal-body li{margin:6px 0}
+

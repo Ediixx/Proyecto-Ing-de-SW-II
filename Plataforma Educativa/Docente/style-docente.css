@@ -1,0 +1,301 @@
+/* --- Estilos Globales --- */
+body {
+    font-family: "Inter", "Segoe UI", sans-serif;
+    margin: 0;
+    background-color: #f5f6fa;
+    color: #2c3e50;
+}
+
+header {
+    background: linear-gradient(135deg, #007bff, #0056d2);
+    color: white;
+    padding: 25px;
+    text-align: center;
+    font-size: 1.6em;
+    font-weight: 600;
+    letter-spacing: .5px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+.brand-header{display:flex;align-items:center;gap:12px;justify-content:flex-start}
+.owl-logo-header{transform-origin:center;animation:bob 3s ease-in-out infinite}
+.brand-header h1{font-size:1.35rem;margin:0}
+
+/* --- Contenedor --- */
+.container {
+    width: 92%;
+    max-width: 1250px;
+    margin: 25px auto;
+}
+
+/* Checkbox azul al marcar */
+input[type="checkbox"]:checked {
+    accent-color: #007bff; /* Azul */
+}
+
+/* --- Perfil del Docente (similar al estudiante) --- */
+#perfil-docente {
+    background: #ffffff;
+    padding: 28px;
+    border-radius: 12px;
+    margin-bottom: 35px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+    border-left: 6px solid #007bff;
+}
+
+#perfil-docente h2 {
+    margin-top: 0;
+    color: #0056d2;
+    font-weight: 600;
+    padding-bottom: 5px;
+}
+
+.perfil-info p {
+    margin: 6px 0;
+    font-size: 0.95em;
+}
+
+.perfil-info strong {
+    min-width: 150px;
+    display: inline-block;
+    color: #444;
+}
+
+#editar-perfil-btn {
+    background: linear-gradient(135deg, #ffc107, #e0a800);
+    color: #333;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 18px;
+    font-weight: 600;
+    transition: transform .2s, background .2s;
+}
+
+#editar-perfil-btn:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(135deg, #e0a800, #c69500);
+}
+
+/* --- Grid Cursos (igual que estudiante) --- */
+.grid-cursos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 25px;
+}
+
+/* Tarjetas */
+.curso-card {
+    background: #fff;
+    padding: 22px;
+    border-radius: 12px;
+    border-left: 6px solid #007bff;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+    transition: transform .25s, box-shadow .25s;
+}
+
+.curso-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 22px rgba(0,0,0,0.12);
+}
+
+.curso-card h3 {
+    margin: 0 0 10px;
+    color: #0056d2;
+    font-weight: 600;
+}
+
+.curso-card p {
+    font-size: 0.92em;
+    line-height: 1.55;
+    color: #555;
+}
+
+.curso-card button {
+    background: linear-gradient(135deg, #28a745, #1e8137);
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 12px;
+    width: 100%;
+    font-weight: 600;
+    font-size: 1em;
+    transition: transform .2s, background .2s;
+}
+
+.curso-card button:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(135deg, #23963c, #166a2a);
+}
+
+/* --- Panel del Curso (similar al Panel de Aprendizaje) --- */
+#panel-curso {
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    border-left: 6px solid #007bff;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    margin-top: 40px;
+}
+
+#panel-curso h2 {
+    color: #0056d2;
+    margin-top: 0;
+}
+
+/* Subpaneles dentro del panel del curso */
+.subpanel {
+    padding: 20px;
+    background: #fdfdfd;
+    border-radius: 10px;
+    border: 1px solid #e1e4e8;
+    margin-bottom: 25px;
+}
+
+.subpanel h3 {
+    color: #007bff;
+    margin-top: 0;
+    font-weight: 600;
+}
+
+/* Tablas del panel */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+}
+
+table th, table td {
+    padding: 10px;
+    border-bottom: 1px solid #e1e4e8;
+    font-size: 0.95em;
+}
+
+table th {
+    background: #f5f6fa;
+    text-align: left;
+    color: #445;
+}
+
+/* Botones del panel */
+#btn-guardar-asistencias,
+#btn-guardar-notas,
+#btn-publicar-material {
+    background: linear-gradient(135deg, #17a2b8, #117a8b);
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    margin-top: 10px;
+    transition: 0.25s;
+}
+
+#btn-guardar-asistencias:hover,
+#btn-guardar-notas:hover,
+#btn-publicar-material:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(135deg, #138496, #0f6674);
+}
+
+.cerrar-btn {
+    background: #6c757d;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 15px;
+}
+
+.cerrar-btn:hover {
+    background: #5a6268;
+}
+
+/* --- Notificaciones estilo “Toast” (para docente) --- */
+#notificacion-docente {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 9999;
+}
+
+.notificacion {
+    background: linear-gradient(135deg, #28a745, #1c7c33);
+    color: white;
+    padding: 12px 22px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    opacity: 0;
+    font-weight: 500;
+    animation: fadeinout 4.5s forwards;
+}
+
+@keyframes fadeinout {
+    0% { opacity: 0; transform: translateX(120%); }
+    10% { opacity: 1; transform: translateX(0); }
+    90% { opacity: 1; transform: translateX(0); }
+    100% { opacity: 0; transform: translateX(120%); }
+}
+
+/* Botón de cerrar sesión dentro del header */
+.header-actions{display:flex;align-items:center;gap:12px;justify-content:flex-end}
+.logout-btn{background:transparent;border:2px solid rgba(255,255,255,0.12);color:white;padding:8px 12px;border-radius:10px;cursor:pointer;font-weight:700}
+.logout-btn:hover{background:rgba(255,255,255,0.06)}
+
+
+/* --- Modal personalizado para reemplazar alert() --- */
+#custom-modal.hidden { display: none; }
+#custom-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.modal-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+}
+.modal-box {
+    position: relative;
+    width: min(560px, 92%);
+    background: #3b3b46;
+    color: #f1f2f4;
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+    overflow: hidden;
+}
+.modal-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 20px;
+    background: rgba(255,255,255,0.03);
+    font-weight: 600;
+}
+.modal-icon { font-size: 1.1rem; }
+.modal-body { padding: 18px 20px; font-size: 0.98rem; }
+.modal-body pre { margin: 0; white-space: pre-wrap; color: #f1f2f4; font-family: inherit; }
+.modal-actions { padding: 16px 20px; display: flex; justify-content: flex-end; }
+#modal-accept {
+    background: #00c2d6; /* turquesa */
+    color: #042028;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 700;
+}
+#modal-accept:hover { filter: brightness(0.95); }
+

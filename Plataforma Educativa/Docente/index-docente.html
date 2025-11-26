@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Módulo del Docente</title>
+    <link rel="stylesheet" href="style-docente.css" />
+</head>
+<body>
+
+<header>
+    <div class="brand-header">
+        <svg class="owl-logo-header" width="48" height="48" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+                <style>
+                    .ob-body{fill:#f6c85f}
+                    .ob-face{fill:#fff}
+                    .ob-feature{fill:#8b5e3c}
+                    .ob-pupil{fill:#222}
+                    .ob-beak{fill:#e07b39}
+                </style>
+            </defs>
+            <g class="owl">
+                <ellipse class="ob-body" cx="32" cy="36" rx="16" ry="12" />
+                <path class="ob-feature" d="M14 36c6 8 10 10 12 10s-6-10-12-10z" opacity="0.15" />
+                <path class="ob-feature" d="M50 36c-6 8-10 10-12 10s6-10 12-10z" opacity="0.15" />
+                <circle class="ob-face" cx="22" cy="26" r="6" />
+                <circle class="ob-face" cx="42" cy="26" r="6" />
+                <circle class="ob-pupil" cx="22" cy="26" r="2.5" />
+                <circle class="ob-pupil" cx="42" cy="26" r="2.5" />
+                <path class="ob-beak" d="M30 32c1 2 2 2 3 0l-1.5-2z" />
+                <rect x="16" y="22" width="12" height="6" rx="3" fill="#f6c85f" opacity="0">
+                    <animate attributeName="opacity" values="0;1;0" dur="6s" keyTimes="0;0.02;1" repeatCount="indefinite" />
+                </rect>
+                <rect x="36" y="22" width="12" height="6" rx="3" fill="#f6c85f" opacity="0">
+                    <animate attributeName="opacity" values="0;1;0" dur="6s" keyTimes="0;0.02;1" repeatCount="indefinite" begin="1s" />
+                </rect>
+            </g>
+        </svg>
+        <h1>AprendeBúho — Módulo del Docente</h1>
+    </div>
+    <div class="header-actions">
+        <button id="logout-btn-docente" class="logout-btn">Cerrar sesión</button>
+        <div id="notificacion-docente"></div>
+    </div>
+</header>
+
+<main class="container">
+
+    <!-- === PERFIL DEL DOCENTE === -->
+    <section id="perfil-docente" class="card">
+        <h2>Perfil del Docente 🧑‍🏫</h2>
+
+        <div class="perfil-info">
+            <p><strong>Nombre:</strong> <span id="nombre-docente">Prof. Carlos Mendoza</span></p>
+            <p><strong>ID Docente:</strong> <span id="id-docente">D-002345</span></p>
+            <p><strong>Correo:</strong> <span id="correo-docente">cmendoza@uni.edu</span></p>
+            <p><strong>Departamento:</strong> <span id="departamento-docente">Ingeniería de Software</span></p>
+        </div>
+
+        <button id="editar-perfil-btn">Editar Perfil (Simulado)</button>
+    </section>
+
+    <!-- === ARCHIVOS SUBIDOS === -->
+    <section id="archivos-subidos" class="card">
+        <h2>📁 Archivos Subidos</h2>
+        <div id="lista-archivos">
+            <p>No hay archivos subidos aún.</p>
+        </div>
+    </section>
+
+    <hr />
+
+    <!-- === CURSOS A CARGO === -->
+    <section id="cursos-docente">
+        <h2>Cursos a Cargo 📚</h2>
+        <div class="grid-cursos">
+            <!-- Cursos generados dinámicamente -->
+        </div>
+    </section>
+
+    <hr />
+
+    <!-- PANEL GENERAL DE GESTIÓN DEL CURSO -->
+    <section id="panel-curso" class="card" style="display:none;">
+        <h2 id="titulo-curso-panel">Panel del Curso</h2>
+
+        <!-- SUBPANEL: ESTUDIANTES -->
+        <div class="subpanel">
+            <h3>👥 Lista de Estudiantes</h3>
+            <table id="tabla-estudiantes">
+                <tr>
+                    <th>Nombre</th>
+                    <th>Correo</th>
+                    <th>Estado</th>
+                </tr>
+            </table>
+        </div>
+
+        <!-- SUBPANEL: ASISTENCIA -->
+        <div class="subpanel">
+            <h3>🗓 Registro de Asistencias</h3>
+            <table id="tabla-asistencias">
+                <tr>
+                    <th>Alumno</th>
+                    <th>Asistencia</th>
+                </tr>
+            </table>
+            <button id="btn-guardar-asistencias">Guardar Asistencias</button>
+            <button id="btn-revisar-asistencias">Revisar Asistencias</button>
+        </div>
+
+        <!-- SUBPANEL: NOTAS -->
+        <div class="subpanel">
+            <h3>📝 Registro de Notas</h3>
+            <table id="tabla-notas">
+                <tr>
+                    <th>Alumno</th>
+                    <th>Nota</th>
+                </tr>
+            </table>
+            <button id="btn-guardar-notas">Guardar Notas</button>
+            <button id="btn-revisar-notas">Revisar Notas</button>
+        </div>
+
+        <!-- SUBPANEL: MATERIAL -->
+        <div class="subpanel">
+            <h3>📂 Material de Clase</h3>
+            <label>Subir archivo:</label>
+            <input type="file" id="input-archivo" /><br /><br />
+            <button id="btn-publicar-material">Publicar Material</button>
+        </div>
+
+        <button class="cerrar-btn">Cerrar Panel</button>
+    </section>
+
+</main>
+
+<!-- Modal personalizado (reemplaza los alert nativos que muestran la IP en el título) -->
+<div id="custom-modal" class="hidden">
+    <div class="modal-overlay" id="modal-overlay"></div>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-header">
+            <span class="modal-icon">🌐</span>
+            <span id="modal-title">Título</span>
+        </div>
+        <div class="modal-body">
+            <pre id="modal-message"></pre>
+        </div>
+        <div class="modal-actions">
+            <button id="modal-accept">Aceptar</button>
+        </div>
+    </div>
+</div>
+
+<script src="script-docente.js"></script>
+</body>
+</html>

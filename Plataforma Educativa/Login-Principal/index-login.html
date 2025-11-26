@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Login - Plataforma Educativa</title>
+	<link rel="stylesheet" href="style-login.css" />
+</head>
+<body>
+	<main class="login-page">
+		<div class="login-card">
+			<header class="login-header">
+				<div class="brand">
+					<!-- Owl SVG icon (more detailed, with blinking eyelids) -->
+					<svg class="owl-logo" width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+						<defs>
+							<style>
+								.owl-body{fill:#f6c85f}
+								.owl-face{fill:#fff}
+								.owl-features{fill:#8b5e3c}
+								.pupil{fill:#222}
+								.beak{fill:#e07b39}
+								.eyelid{fill:#f6c85f;opacity:0}
+							</style>
+						</defs>
+						<!-- body -->
+						<g class="owl">
+							<ellipse class="owl-body" cx="32" cy="36" rx="18" ry="16" />
+							<!-- wings -->
+							<path class="owl-features" d="M12 36c6 8 10 10 12 10s-6-10-12-10z" opacity="0.2" />
+							<path class="owl-features" d="M52 36c-6 8-10 10-12 10s6-10 12-10z" opacity="0.2" />
+							<!-- face whites -->
+							<circle class="owl-face" cx="22" cy="28" r="7" />
+							<circle class="owl-face" cx="42" cy="28" r="7" />
+							<!-- pupils -->
+							<circle class="pupil" cx="22" cy="28" r="3" />
+							<circle class="pupil" cx="42" cy="28" r="3" />
+							<!-- beak -->
+							<path class="beak" d="M30 34c1 3 3 3 4 0l-2-3z" />
+							<!-- ear tufts -->
+							<path class="owl-features" d="M18 18c4-6 10-6 14 0-6-4-10-2-14 0z" opacity="0.9" />
+							<!-- eyelids (animated via inline animate) -->
+							<rect class="eyelid" x="15" y="22" width="14" height="8" rx="4">
+								<animate attributeName="opacity" values="0;1;0" dur="6s" keyTimes="0;0.02;1" repeatCount="indefinite" />
+							</rect>
+							<rect class="eyelid" x="35" y="22" width="14" height="8" rx="4">
+								<animate attributeName="opacity" values="0;1;0" dur="6s" keyTimes="0;0.02;1" repeatCount="indefinite" begin="1s" />
+							</rect>
+						</g>
+					</svg>
+					<div>
+						<h1>AprendeBúho</h1>
+						<p class="subtitle">Accede como Docente o Estudiante</p>
+					</div>
+				</div>
+			</header>
+
+			<form id="login-form" class="login-form" autocomplete="off">
+				<label for="role">Rol</label>
+				<select id="role" name="role" required>
+					<option value="estudiante">Estudiante</option>
+					<option value="docente">Docente</option>
+				</select>
+
+				<label for="username">Usuario</label>
+				<input id="username" name="username" type="text" placeholder="Usuario" required />
+
+				<label for="password">Contraseña</label>
+				<input id="password" name="password" type="password" placeholder="Contraseña" required />
+
+				<button id="btn-login" type="submit">Iniciar sesión</button>
+
+				<div id="login-feedback" class="feedback" aria-live="polite"></div>
+			</form>
+
+			<footer class="login-footer">
+				<!-- Footer note removed as requested -->
+			</footer>
+
+			<!-- Botón para mostrar usuarios y contraseñas de prueba -->
+			<div class="login-footer" style="display:flex;justify-content:center;gap:8px;padding-top:8px;">
+				<button id="btn-show-users" class="secondary-btn" type="button">Credenciales de prueba</button>
+			</div>
+
+			<!-- Modal simple para listar usuarios -->
+			<div id="users-modal" class="hidden">
+				<div id="users-overlay" class="modal-overlay"></div>
+				<div class="modal-box users-box" role="dialog" aria-modal="true">
+					<div class="modal-header"><h3>Usuarios de prueba</h3></div>
+					<div class="modal-body">
+						<div id="users-list"></div>
+					</div>
+					<div class="modal-actions">
+						<button id="users-close" class="secondary-btn">Cerrar</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</main>
+
+	<script src="scrip-login.js"></script>
+</body>
+</html>
